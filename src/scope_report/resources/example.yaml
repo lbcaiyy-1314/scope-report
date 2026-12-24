@@ -1,0 +1,103 @@
+# scope-report 示例配置
+# 复制后按实际仪器和板卡修改。
+
+schema_version: 1
+
+report:
+  title: "Lab Board 电源与时钟巡检"
+  device: "Lab Board Rev A"
+  operator: "Hardware Lab"
+  notes: "每次上电或回归测试后自动采集；实际使用前请校准阈值。"
+
+scope:
+  # auto 会自动识别 Rigol DS1000Z 系列与 Keysight InfiniiVision X 系列。
+  # 也可以显式填写 rigol / keysight / mock / csv。
+  driver: auto
+  # 修改为你的示波器地址，例如：
+  #   TCPIP0::192.168.1.50::INSTR
+  #   USB0::0x1AB1::0x04CE::DS1ZA000000000::INSTR
+  #   tcp://192.168.1.50:5555   （Rigol 原始 SCPI socket）
+  resource: "TCPIP0::192.168.1.50::INSTR"
+  timeout_ms: 5000
+  screenshot: true
+  # 设为 true 时，脚本会按通道配置修改垂直档位/偏置/时基。
+  # 不修改示波器当前设置时保持 false。
+  apply_settings: false
+  stop_before_read: true
+  reacquire: true
+  settle_s: 0.3
+  resume_after_capture: false
+
+acquisition:
+  # normal：读取示波器屏幕/常规点数；raw：Rigol 存储深度原始波形（需先 STOP）。
+  mode: normal
+  max_points: 120000
+  timebase_s_per_div: 0.001
+
+channels:
+  - number: 1
+    name: "3V3_RAIL"
+    description: "3.3 V 电源轨"
+    color: "#3b82f6"
+    signal_type: dc
+    # 以下垂直设置仅在 scope.apply_settings: true 时生效。
+    probe_ratio: 10
+    coupling: DC
+    vertical_scale_v_per_div: 0.5
+    vertical_offset_v: 1.65
+    timebase_s_per_div: 0.001
+    checks:
+      mean_v:
+        min: 3.20
+        max: 3.40
+        label: "3.3 V 输出精度"
+      vpp_mv:
+        max: 120
+        label: "输出纹波"
+
+  - number: 2
+    name: "5V0_RAIL"
+    description: "5 V 电源轨"
+    color: "#f59e0b"
+    signal_type: dc
+    probe_ratio: 10
+    coupling: DC
+    vertical_scale_v_per_div: 1.0
+    vertical_offset_v: 2.5
+    timebase_s_per_div: 0.001
+    checks:
+      mean_v:
+        min: 4.75
+        max: 5.25
+      vpp_mv:
+        max: 150
+
+  - number: 3
+    name: "CLK_1M"
+    description: "1 MHz 主时钟，3.3 V LVCMOS"
+    color: "#10b981"
+    signal_type: periodic
+    probe_ratio: 10
+    coupling: DC
+    vertical_scale_v_per_div: 1.0
+    vertical_offset_v: 1.65
+    timebase_s_per_div: 0.000001
+    checks:
+      frequency_khz:
+        min: 980
+        max: 1020
+        label: "时钟频率"
+      duty_pct:
+        min: 45
+        max: 55
+      vhigh_v:
+        min: 3.0
+        max: 3.6
+      vlow_v:
+        max: 0.3
+      rise_ns:
+        max: 15
+      fall_ns:
+        max: 15
+      overshoot_pct:
+        max: 10

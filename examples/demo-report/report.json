@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-22T23:53:25+08:00",
+  "tool": {
+    "name": "scope-report",
+    "version": "0.1.0"
+  },
+  "report": {
+    "title": "Demo Board 上电状态巡检",
+    "device": "Demo Board v1.0",
+    "operator": "Scope Report Demo",
+    "notes": "模拟数据（mock 驱动）：故意注入 1 项纹波警告和 1 项 PWM 占空比失败，用于展示 PASS / WARN / FAIL 判定与报告样式。真实测量时请替换为你的通道与阈值。"
+  },
+  "instrument": {
+    "manufacturer": "ScopeReport",
+    "model": "MockScope 4CH",
+    "serial": "SIM-0001",
+    "firmware": "sim-0.1.0",
+    "resource": "mock://local",
+    "driver": "mock",
+    "idn": "SCOPEREPORT,MOCKSCOPE 4CH,SIM-0001,sim-0.1.0",
+    "simulated": true
+  },
+  "capture": {
+    "captured_at": "2026-12-22T23:53:25+08:00",
+    "mode": "normal"
+  },
+  "overall": "fail",
+  "summary": {
+    "channels": 4,
+    "checks": 16,
+    "pass": 14,
+    "warn": 1,
+    "fail": 1,
+    "skip": 0
+  },
+  "warnings": [],
+  "channels": [
+    {
+      "number": 1,
+      "name": "3V3_RAIL",
+      "description": "3.3 V 电源轨，1.2 A 负载",
+      "color": "#3b82f6",
+      "verdict": "pass",
+      "analysis_mode": "dc",
+      "shape": null,
+      "metrics": {
+        "mean_v": 3.2999944540872046,
+        "rms_v": 3.3000429180704973,
+        "min_v": 3.266880060115297,
+        "max_v": 3.3334271473482966,
+        "vpp_mv": 66.5470872329994,
+        "ac_rms_mv": 17.884744922233136
+      },
+      "checks": [
+        {
+          "metric": "mean_v",
+          "label": "3.3 V 输出精度",
+          "value": 3.2999944540872046,
+          "unit": "V",
+          "status": "pass",
+          "requirement": "3.200 – 3.400 V",
+          "message": "实测 3.300 V，符合判据",
+          "rule": {
+            "min": 3.2,
+            "max": 3.4,
+            "warn_min": null,
+            "warn_max": null
+          }
+        },
+        {
+          "metric": "vpp_mv",
+          "label": "输出纹波",
+          "value": 66.5470872329994,
+          "unit": "mV",
+          "status": "pass",
+          "requirement": "≤ 120.0 mV（建议 ≤ 80.0 mV）",
+          "message": "实测 66.5 mV，符合判据",
+          "rule": {
+            "min": null,
+            "max": 120.0,
+            "warn_min": null,
+            "warn_max": 80.0
+          }
+        },
+        {
+          "metric": "ac_rms_mv",
+          "label": "交流有效值",
+          "value": 17.884744922233136,
+          "unit": "mV",
+          "status": "pass",
+          "requirement": "≤ 35.0 mV",
+          "message": "实测 17.9 mV，符合判据",
+          "rule": {
+            "min": null,
+            "max": 35.0,
+            "warn_min": null,
+            "warn_max": null
+          }
+        }
+      ],
+      "waveform": {
+        "points": 12000,
+        "duration_s": 0.011999,
+        "sample_rate_hz": 1000000.0,
+        "min_v": 3.266880060115297,
+        "max_v": 3.3334271473482966
+      },
+      "settings": {
+        "vertical_scale_v_per_div": 0.5,
+        "vertical_offset_v": 1.65,
+        "coupling": "DC",
+        "probe_ratio": 10.0,
+        "bandwidth_limit": false,
+        "timebase_s_per_div": 0.001,
+        "source": "mock:dc_rail"
+      },
+      "files": {
+        "waveform": "waveforms/ch1.csv",
+        "screenshot": "screenshots/ch1.svg"
+      },
+      "screenshot_simulated": true
+    },
+    {
+      "number": 2,
+      "name": "5V0_RAIL",
+      "description": "5 V 电源轨，驱动板外设接口",
+      "color": "#f59e0b",
+      "verdict": "warn",
+      "analysis_mode": "dc",
+      "shape": null,
+      "metrics": {
+        "mean_v": 5.020023562238126,
+        "rms_v": 5.020324001007136,
+        "min_v": 4.932543754426903,
+        "max_v": 5.109449926742211,
+        "vpp_mv": 176.90617231530757,
+        "ac_rms_mv": 54.922760876853886
+      },
+      "checks": [
+        {
+          "metric": "mean_v",
+          "label": "5 V 输出精度",
+          "value": 5.020023562238126,
+          "unit": "V",
+          "status": "pass",
+          "requirement": "4.750 – 5.250 V",
+          "message": "实测 5.020 V，符合判据",
+          "rule": {
+            "min": 4.75,
+            "max": 5.25,
+            "warn_min": null,
+            "warn_max": null
+          }
+        },
+        {
+          "metric": "vpp_mv",
+          "label": "输出纹波",
+          "value": 176.90617231530757,
+          "unit": "mV",
+          "status": "warn",
+          "requirement": "≤ 200.0 mV（建议 ≤ 150.0 mV）",
+          "message": "实测 176.9 mV，高于建议上限 150.0 mV",
+          "rule": {
+            "min": null,
+            "max": 200.0,
+            "warn_min": null,
+            "warn_max": 150.0
+          }
+        }
+      ],
+      "waveform": {
+        "points": 12000,
+        "duration_s": 0.011999,
+        "sample_rate_hz": 1000000.0,
+        "min_v": 4.932543754426903,
+        "max_v": 5.109449926742211
+      },
+      "settings": {
+        "vertical_scale_v_per_div": 1.0,
+        "vertical_offset_v": 2.5,
+        "coupling": "DC",
+        "probe_ratio": 10.0,
+        "bandwidth_limit": false,
+        "timebase_s_per_div": 0.001,
+        "source": "mock:dc_rail"
+      },
+      "files": {
+        "waveform": "waveforms/ch2.csv",
+        "screenshot": "screenshots/ch2.svg"
+      },
+      "screenshot_simulated": true
+    },
+    {
+      "number": 3,
+      "name": "CLK_1M",
+      "description": "1 MHz 主时钟，3.3 V LVCMOS",
+      "color": "#10b981",
+      "verdict": "pass",
+      "analysis_mode": "periodic",
+      "shape": "square",
+      "metrics": {
+        "mean_v": 1.6600639128335914,
+        "rms_v": 2.3298874486431647,
+        "min_v": 0.004960773882248925,
+        "max_v": 3.314193475640978,
+        "vpp_mv": 3309.232701758729,
+        "ac_rms_mv": 1634.7976414995778,
+        "vhigh_v": 3.3072181057216827,
+        "vlow_v": 0.013098085921092297,
+        "amplitude_v": 3.2941200198005904,
+        "frequency_khz": 1000.0014197490412,
+        "period_us": 0.9999985802529745,
+        "duty_pct": 49.99971021393147,
+        "rise_ns": 4.529429106078431,
+        "fall_ns": 4.530945242883351,
+        "overshoot_pct": 0.2117521485971123,
+        "undershoot_pct": 0.2470253661047834
+      },
+      "checks": [
+        {
+          "metric": "frequency_khz",
+          "label": "时钟频率",
+          "value": 1000.0014197490412,
+          "unit": "kHz",
+          "status": "pass",
+          "requirement": "980.000 – 1020.000 kHz",
+          "message": "实测 1000.001 kHz，符合判据",
+          "rule": {
+            "min": 980.0,
+            "max": 1020.0,
+            "warn_min": null,
+            "warn_max": null
+          }
+        },
+        {
+          "metric": "duty_pct",
+          "label": "时钟占空比",
+          "value": 49.99971021393147,
+          "unit": "%",
+          "status": "pass",
+          "requirement": "45.00 – 55.00 %",
+          "message": "实测 50.00 %，符合判据",
+          "rule": {
+            "min": 45.0,
+            "max": 55.0,
+            "warn_min": null,
+            "warn_max": null
+          }
+        },
+        {
+          "metric": "vhigh_v",
+          "label": "逻辑高电平",
+          "value": 3.3072181057216827,
+          "unit": "V",
+          "status": "pass",
+          "requirement": "3.000 – 3.600 V",
+          "message": "实测 3.307 V，符合判据",
+          "rule": {
+            "min": 3.0,
+            "max": 3.6,
+            "warn_min": null,
+            "warn_max": null
+          }
+        },
+        {
+          "metric": "vlow_v",
+          "label": "逻辑低电平",
+          "value": 0.013098085921092297,
+          "unit": "V",
+          "status": "pass",
+          "requirement": "≤ 0.300 V",
+          "message": "实测 0.013 V，符合判据",
+          "rule": {
+            "min": null,
+            "max": 0.3,
+            "warn_min": null,
+            "warn_max": null
+          }
+        },
+        {
+          "metric": "rise_ns",
+          "label": "上升时间",
+          "value": 4.529429106078431,
+          "unit": "ns",
+          "status": "pass",
+          "requirement": "≤ 15.00 ns",
+          "message": "实测 4.53 ns，符合判据",
+          "rule": {
+            "min": null,
+            "max": 15.0,
+            "warn_min": null,
+            "warn_max": null
+          }
+        },
+        {
+          "metric": "fall_ns",
+          "label": "下降时间",
+          "value": 4.530945242883351,
+          "unit": "ns",
+          "status": "pass",
+          "requirement": "≤ 15.00 ns",
+          "message": "实测 4.53 ns，符合判据",
+          "rule": {
+            "min": null,
+            "max": 15.0,
+            "warn_min": null,
+            "warn_max": null
+          }
+        },
+        {
+          "metric": "overshoot_pct",
+          "label": "过冲",
+          "value": 0.2117521485971123,
+          "unit": "%",
+          "status": "pass",
+          "requirement": "≤ 10.00 %",
+          "message": "实测 0.21 %，符合判据",
+          "rule": {
+            "min": null,
+            "max": 10.0,
+            "warn_min": null,
+            "warn_max": null
+          }
+        }
+      ],
+      "waveform": {
+        "points": 6000,
+        "duration_s": 1.1998e-05,
+        "sample_rate_hz": 500000000.0,
+        "min_v": 0.004960773882248925,
+        "max_v": 3.314193475640978
+      },
+      "settings": {
+        "vertical_scale_v_per_div": 1.0,
+        "vertical_offset_v": 1.65,
+        "coupling": "DC",
+        "probe_ratio": 10.0,
+        "bandwidth_limit": false,
+        "timebase_s_per_div": 1e-06,
+        "source": "mock:square"
+      },
+      "files": {
+        "waveform": "waveforms/ch3.csv",
+        "screenshot": "screenshots/ch3.svg"
+      },
+      "screenshot_simulated": true
+    },
+    {
+      "number": 4,
+      "name": "FAN_PWM",
+      "description": "风扇 PWM 控制，25 kHz，期望占空比 40–60%",
+      "color": "#a855f7",
+      "verdict": "fail",
+      "analysis_mode": "periodic",
+      "shape": "square",
+      "metrics": {
+        "mean_v": 2.0764106178349726,
+        "rms_v": 2.5960270219684363,
+        "min_v": 0.0643126188268271,
+        "max_v": 3.315406939252191,
+        "vpp_mv": 3251.0943204253635,
+        "ac_rms_mv": 1558.1640622644632,
+        "vhigh_v": 3.307400155199179,
+        "vlow_v": 0.0735240955673433,
+        "amplitude_v": 3.233876059631836,
+        "frequency_khz": 25.0000110513994,
+        "period_us": 39.999982317768776,
+        "duty_pct": 61.99985227447049,
+        "rise_ns": 160.77889637733276,
+        "fall_ns": 141.0251901697989,
+        "overshoot_pct": 0.2475909374808677,
+        "undershoot_pct": 0.284843221281798
+      },
+      "checks": [
+        {
+          "metric": "frequency_khz",
+          "label": "PWM 频率",
+          "value": 25.0000110513994,
+          "unit": "kHz",
+          "status": "pass",
+          "requirement": "24.500 – 25.500 kHz",
+          "message": "实测 25.000 kHz，符合判据",
+          "rule": {
+            "min": 24.5,
+            "max": 25.5,
+            "warn_min": null,
+            "warn_max": null
+          }
+        },
+        {
+          "metric": "duty_pct",
+          "label": "PWM 占空比",
+          "value": 61.99985227447049,
+          "unit": "%",
+          "status": "fail",
+          "requirement": "40.00 – 60.00 %",
+          "message": "实测 62.00 %，高于上限 60.00 %",
+          "rule": {
+            "min": 40.0,
+            "max": 60.0,
+            "warn_min": null,
+            "warn_max": null
+          }
+        },
+        {
+          "metric": "vhigh_v",
+          "label": "逻辑高电平",
+          "value": 3.307400155199179,
+          "unit": "V",
+          "status": "pass",
+          "requirement": "3.000 – 3.600 V",
+          "message": "实测 3.307 V，符合判据",
+          "rule": {
+            "min": 3.0,
+            "max": 3.6,
+            "warn_min": null,
+            "warn_max": null
+          }
+        },
+        {
+          "metric": "vlow_v",
+          "label": "逻辑低电平",
+          "value": 0.0735240955673433,
+          "unit": "V",
+          "status": "pass",
+          "requirement": "≤ 0.300 V",
+          "message": "实测 0.074 V，符合判据",
+          "rule": {
+            "min": null,
+            "max": 0.3,
+            "warn_min": null,
+            "warn_max": null
+          }
+        }
+      ],
+      "waveform": {
+        "points": 24000,
+        "duration_s": 0.00119995,
+        "sample_rate_hz": 20000000.0,
+        "min_v": 0.0643126188268271,
+        "max_v": 3.315406939252191
+      },
+      "settings": {
+        "vertical_scale_v_per_div": 1.0,
+        "vertical_offset_v": 1.65,
+        "coupling": "DC",
+        "probe_ratio": 10.0,
+        "bandwidth_limit": false,
+        "timebase_s_per_div": 0.0001,
+        "source": "mock:square"
+      },
+      "files": {
+        "waveform": "waveforms/ch4.csv",
+        "screenshot": "screenshots/ch4.svg"
+      },
+      "screenshot_simulated": true
+    }
+  ]
+}

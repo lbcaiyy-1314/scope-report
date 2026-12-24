@@ -1,0 +1,178 @@
+schema_version: 1
+
+report:
+  title: "Demo Board 上电状态巡检"
+  device: "Demo Board v1.0"
+  operator: "Scope Report Demo"
+  notes: "模拟数据（mock 驱动）：故意注入 1 项纹波警告和 1 项 PWM 占空比失败，用于展示 PASS / WARN / FAIL 判定与报告样式。真实测量时请替换为你的通道与阈值。"
+
+scope:
+  driver: mock
+  resource: ""
+  timeout_ms: 5000
+  screenshot: true
+  apply_settings: false
+  stop_before_read: true
+  reacquire: true
+  settle_s: 0.2
+  resume_after_capture: false
+
+acquisition:
+  mode: normal
+  max_points: 120000
+  timebase_s_per_div: 0.001
+
+channels:
+  - number: 1
+    name: "3V3_RAIL"
+    description: "3.3 V 电源轨，1.2 A 负载"
+    color: "#3b82f6"
+    signal_type: dc
+    probe_ratio: 10
+    coupling: DC
+    bandwidth_limit: false
+    vertical_scale_v_per_div: 0.5
+    vertical_offset_v: 1.65
+    timebase_s_per_div: 0.001
+    checks:
+      mean_v:
+        min: 3.20
+        max: 3.40
+        label: "3.3 V 输出精度"
+      vpp_mv:
+        max: 120
+        warn_max: 80
+        label: "输出纹波"
+      ac_rms_mv:
+        max: 35
+        label: "交流有效值"
+    simulation:
+      kind: dc_rail
+      mean_v: 3.30
+      ripple_mv: 50
+      ripple_freq_hz: 100000
+      noise_mv: 3
+      sample_rate_hz: 1000000
+      duration_s: 0.012
+      seed: 3301
+
+  - number: 2
+    name: "5V0_RAIL"
+    description: "5 V 电源轨，驱动板外设接口"
+    color: "#f59e0b"
+    signal_type: dc
+    probe_ratio: 10
+    coupling: DC
+    bandwidth_limit: false
+    vertical_scale_v_per_div: 1.0
+    vertical_offset_v: 2.5
+    timebase_s_per_div: 0.001
+    checks:
+      mean_v:
+        min: 4.75
+        max: 5.25
+        label: "5 V 输出精度"
+      vpp_mv:
+        max: 200
+        warn_max: 150
+        label: "输出纹波"
+    simulation:
+      kind: dc_rail
+      mean_v: 5.02
+      ripple_mv: 155
+      ripple_freq_hz: 100000
+      noise_mv: 4
+      sample_rate_hz: 1000000
+      duration_s: 0.012
+      seed: 5002
+
+  - number: 3
+    name: "CLK_1M"
+    description: "1 MHz 主时钟，3.3 V LVCMOS"
+    color: "#10b981"
+    signal_type: periodic
+    probe_ratio: 10
+    coupling: DC
+    bandwidth_limit: false
+    vertical_scale_v_per_div: 1.0
+    vertical_offset_v: 1.65
+    timebase_s_per_div: 0.000001
+    checks:
+      frequency_khz:
+        min: 980
+        max: 1020
+        label: "时钟频率"
+      duty_pct:
+        min: 45
+        max: 55
+        label: "时钟占空比"
+      vhigh_v:
+        min: 3.0
+        max: 3.6
+        label: "逻辑高电平"
+      vlow_v:
+        max: 0.3
+        label: "逻辑低电平"
+      rise_ns:
+        max: 15
+        label: "上升时间"
+      fall_ns:
+        max: 15
+        label: "下降时间"
+      overshoot_pct:
+        max: 10
+        label: "过冲"
+    simulation:
+      kind: square
+      low_v: 0.02
+      high_v: 3.3
+      frequency_hz: 1000000
+      duty_cycle: 0.5
+      rise_s: 0.000000005
+      fall_s: 0.000000005
+      noise_mv: 4
+      phase_cycles: 0.2
+      sample_rate_hz: 500000000
+      duration_s: 0.000012
+      seed: 1001
+
+  - number: 4
+    name: "FAN_PWM"
+    description: "风扇 PWM 控制，25 kHz，期望占空比 40–60%"
+    color: "#a855f7"
+    signal_type: periodic
+    probe_ratio: 10
+    coupling: DC
+    bandwidth_limit: false
+    vertical_scale_v_per_div: 1.0
+    vertical_offset_v: 1.65
+    timebase_s_per_div: 0.0001
+    checks:
+      frequency_khz:
+        min: 24.5
+        max: 25.5
+        label: "PWM 频率"
+      duty_pct:
+        min: 40
+        max: 60
+        label: "PWM 占空比"
+      vhigh_v:
+        min: 3.0
+        max: 3.6
+        label: "逻辑高电平"
+      vlow_v:
+        max: 0.3
+        label: "逻辑低电平"
+    simulation:
+      kind: square
+      low_v: 0.08
+      high_v: 3.3
+      frequency_hz: 25000
+      duty_cycle: 0.62
+      rise_s: 0.0000002
+      fall_s: 0.00000015
+      noise_mv: 4
+      phase_cycles: 0.2
+      sample_rate_hz: 20000000
+      duration_s: 0.0012
+      seed: 2500

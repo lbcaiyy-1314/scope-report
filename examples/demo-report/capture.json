@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "scope-report",
+    "version": "0.1.0"
+  },
+  "captured_at": "2026-12-22T23:53:25+08:00",
+  "mode": "normal",
+  "instrument": {
+    "manufacturer": "ScopeReport",
+    "model": "MockScope 4CH",
+    "serial": "SIM-0001",
+    "firmware": "sim-0.1.0",
+    "resource": "mock://local",
+    "driver": "mock",
+    "idn": "SCOPEREPORT,MOCKSCOPE 4CH,SIM-0001,sim-0.1.0",
+    "simulated": true
+  },
+  "warnings": [],
+  "channels": [
+    {
+      "number": 1,
+      "name": "3V3_RAIL",
+      "description": "3.3 V 电源轨，1.2 A 负载",
+      "color": "#3b82f6",
+      "settings": {
+        "vertical_scale_v_per_div": 0.5,
+        "vertical_offset_v": 1.65,
+        "coupling": "DC",
+        "probe_ratio": 10.0,
+        "bandwidth_limit": false,
+        "timebase_s_per_div": 0.001,
+        "source": "mock:dc_rail"
+      },
+      "waveform_path": "waveforms/ch1.csv",
+      "waveform_points": 12000,
+      "duration_s": 0.011999,
+      "sample_rate_hz": 1000000.0,
+      "screenshot": {
+        "path": "screenshots/ch1.svg",
+        "mime": "image/svg+xml",
+        "simulated": true
+      }
+    },
+    {
+      "number": 2,
+      "name": "5V0_RAIL",
+      "description": "5 V 电源轨，驱动板外设接口",
+      "color": "#f59e0b",
+      "settings": {
+        "vertical_scale_v_per_div": 1.0,
+        "vertical_offset_v": 2.5,
+        "coupling": "DC",
+        "probe_ratio": 10.0,
+        "bandwidth_limit": false,
+        "timebase_s_per_div": 0.001,
+        "source": "mock:dc_rail"
+      },
+      "waveform_path": "waveforms/ch2.csv",
+      "waveform_points": 12000,
+      "duration_s": 0.011999,
+      "sample_rate_hz": 1000000.0,
+      "screenshot": {
+        "path": "screenshots/ch2.svg",
+        "mime": "image/svg+xml",
+        "simulated": true
+      }
+    },
+    {
+      "number": 3,
+      "name": "CLK_1M",
+      "description": "1 MHz 主时钟，3.3 V LVCMOS",
+      "color": "#10b981",
+      "settings": {
+        "vertical_scale_v_per_div": 1.0,
+        "vertical_offset_v": 1.65,
+        "coupling": "DC",
+        "probe_ratio": 10.0,
+        "bandwidth_limit": false,
+        "timebase_s_per_div": 1e-06,
+        "source": "mock:square"
+      },
+      "waveform_path": "waveforms/ch3.csv",
+      "waveform_points": 6000,
+      "duration_s": 1.1998e-05,
+      "sample_rate_hz": 500000000.0,
+      "screenshot": {
+        "path": "screenshots/ch3.svg",
+        "mime": "image/svg+xml",
+        "simulated": true
+      }
+    },
+    {
+      "number": 4,
+      "name": "FAN_PWM",
+      "description": "风扇 PWM 控制，25 kHz，期望占空比 40–60%",
+      "color": "#a855f7",
+      "settings": {
+        "vertical_scale_v_per_div": 1.0,
+        "vertical_offset_v": 1.65,
+        "coupling": "DC",
+        "probe_ratio": 10.0,
+        "bandwidth_limit": false,
+        "timebase_s_per_div": 0.0001,
+        "source": "mock:square"
+      },
+      "waveform_path": "waveforms/ch4.csv",
+      "waveform_points": 24000,
+      "duration_s": 0.00119995,
+      "sample_rate_hz": 20000000.0,
+      "screenshot": {
+        "path": "screenshots/ch4.svg",
+        "mime": "image/svg+xml",
+        "simulated": true
+      }
+    }
+  ]
+}
